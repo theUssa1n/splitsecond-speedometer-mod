@@ -3,7 +3,7 @@
 An in-process (ASI plugin) mod for **Split/Second** that shows a digital speedometer on the game's own HUD.
 It does not draw anything on screen; it feeds car speeds directly into the game's own HUD element (Scaleform/GFx).
 
-> This project is **only the mod (DLL → `speedo.asi`)**. A separate installer tool (`speedo_setup.exe`) patches the `.params` files and `DialsInfo.gfx`; that lives in another project called `splitsecond-speedometer-setup` and **is required for the mod to work**.
+> This project is **only the mod (DLL → `speedo.asi`)**. A separate installer tool (`speedo_setup.exe`) patches the `.params` files and `DialsInfo.gfx`; that lives in its own repository, [splitsecond-speedometer-setup](https://github.com/theUssa1n/splitsecond-speedometer-setup), and **is required for the mod to work**.
 
 ## Table of Contents
 
@@ -58,7 +58,7 @@ Safety notes: memory reads are SEH-protected, hooks are only installed at addres
 
 ## Usage
 
-1. First run the **setup tool** (`speedo_setup.exe`) on the game per its own project README to patch `.params` and `DialsInfo.gfx`.
+1. First run the **setup tool** (`speedo_setup.exe`) on the game per [its own README](https://github.com/theUssa1n/splitsecond-speedometer-setup) to patch `.params` and `DialsInfo.gfx`.
 2. Install an **ASI Loader**. This mod loads as an ASI plugin; the loader currently works with two 32-bit DLL names placed next to `SplitSecond.exe`:
    - `xinput1_3.dll`
    - `dinput8.dll`
