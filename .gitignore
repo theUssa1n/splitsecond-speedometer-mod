@@ -1,0 +1,30 @@
+# Build output
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+Win32/
+obj/
+bin/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.asi
+*.exe
+*.dll
+*.log
+*.tlog
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.ipch
+*.aps
+
+# Runtime files created next to the mod
+speedo.ini
