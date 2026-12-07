@@ -59,7 +59,7 @@ Safety notes: memory reads are SEH-protected, hooks are only installed at addres
 ## Usage
 
 1. First run the **setup tool** (`speedo_setup.exe`) on the game per [its own README](https://github.com/theUssa1n/splitsecond-speedometer-setup) to patch `.params` and `DialsInfo.gfx`.
-2. Install an **ASI Loader**. This mod loads as an ASI plugin; the loader currently works with two 32-bit DLL names placed next to `SplitSecond.exe`:
+2. Install an **ASI Loader** — recommended: [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) (32-bit). This game supports exactly two proxy-DLL import names, so the loader must be installed as one of these, placed next to `SplitSecond.exe`:
    - `xinput1_3.dll`
    - `dinput8.dll`
 
