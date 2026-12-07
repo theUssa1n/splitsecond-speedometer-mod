@@ -52,6 +52,18 @@ On load (`DLL_PROCESS_ATTACH`) the mod spawns a thread so heavy work stays out o
 
 5. **Sending speed** — on each update, the local car's speed is read from the game's car array and passed as text via `InvokeActionScript` to `SetSpeedPositionOverride`, `SetSpeed`, and `SpeedStyle` in the patched GFx movie (`DialsInfo.gfx`). When there is no valid position for the active camera (e.g. Bonnet), the element is hidden via `SpeedHide`.
 
+### The speed element (self-contained)
+
+The setup tool injects a dedicated, self-contained HUD element into `DialsInfo.gfx`: `DefineSprite` 110/111 (a clone of the original dial sprite with a black throat), a small `DoAction` script, and an `ExportAssets` entry exposing it as `mc_speed`. This element is fully independent — it does not reference or depend on the game's Target-Player element.
+
+At runtime the mod drives only this element:
+
+- It reads each camera section's configuration (`Enable Speed Element`, `Speed Element X/Y`) from the active mode's `.params` file.
+- It feeds just the numeric speed text into the element via `SetSpeed` / `SetSpeedPositionOverride` / `SpeedStyle`.
+- When the active camera has no valid element position (e.g. Bonnet), it hides the element with `SpeedHide`.
+
+Because the element is self-contained, enabling, moving, or styling it never affects the game's own HUD elements.
+
 Safety notes: memory reads are SEH-protected, hooks are only installed at addresses that are actually executable code, and the `M` key is polled with `GetAsyncKeyState` in the same frame (not a WndProc hook) so the game's input stays untouched.
 
 > **Supported builds:** currently only the **cracked Retail/DC** build is supported. Other builds (including Steam) are not yet covered in the address table; if the game is unrecognized, the mod stays fully inactive and the reason is written to `speedo.log`.
